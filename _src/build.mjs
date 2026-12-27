@@ -211,11 +211,10 @@ for (const file of modules) {
 }
 
 // ---- the protocol concept: the documents stay, each says what it is ---------------------------------------
-const LEGACY = ["activation-sequence.html", "audit.html", "bioclearing.html", "data-sovereignty.html", "implementation.html", "mint.html", "not-carbon.html", "risk.html", "terms.html"];
+const LEGACY = ["activation-sequence.html", "audit.html", "bioclearing.html", "data-sovereignty.html", "implementation.html", "not-carbon.html", "risk.html", "terms.html"];
 const OPEN = "<!-- status-note:start (written by _src/build.mjs) -->";
 const CLOSE = "<!-- status-note:end -->";
-const statusNote = (file) => {
-  const sale = file === "mint.html" || file === "protocol-home-2026-04.html";
+const statusNote = () => {
   return `${OPEN}
 <style>
 .bccs-status{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;background:#fff3d1;color:#3d2a00;border-top:2px solid #e3c36d;font:500 14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:10px 16px;box-shadow:0 -6px 20px rgba(0,0,0,.25)}
@@ -223,11 +222,11 @@ const statusNote = (file) => {
 .bccs-status strong{font-weight:700}
 .bccs-status a{color:#3d2a00;text-decoration:underline;text-underline-offset:2px;font-weight:600;white-space:nowrap}
 body{padding-bottom:96px}
-@media (max-width:640px){.bccs-status{font-size:13px;padding:9px 12px}body{padding-bottom:150px}}
+@media (max-width:640px){.bccs-status{font-size:13px;padding:9px 12px}body{padding-bottom:168px}}
 @media print{.bccs-status{position:static}}
 </style>
 <aside class="bccs-status" role="note" aria-label="Status of this page">
-<p><strong>Protocol concept, April 2026.</strong> This page describes a design. No verification network is operating and no asset has been verified through it.${sale ? " A licence gives no income and no refund." : ""} <a href="/protocol.html">Status of every part</a> · <a href="/">What works today</a></p>
+<p><strong>Protocol concept, April 2026.</strong> This page describes a design. No verification network is operating and no asset has been verified through it. The licence sale is closed. <a href="/protocol.html">Status of every part</a> · <a href="/">What works today</a></p>
 </aside>
 ${CLOSE}`;
 };
@@ -236,23 +235,34 @@ const withNote = (html, file) => {
   const at = stripped.search(/<body[^>]*>/i);
   if (at < 0) throw new Error(`${file}: no <body>`);
   const end = at + stripped.slice(at).match(/<body[^>]*>/i)[0].length;
-  return `${stripped.slice(0, end)}\n${statusNote(file)}\n${stripped.slice(end).replace(/^\n/, "")}`;
+  return `${stripped.slice(0, end)}\n${statusNote()}\n${stripped.slice(end).replace(/^\n/, "")}`;
 };
-for (const file of LEGACY) put(file, withNote(fs.readFileSync(path.join(ROOT, file), "utf8"), file));
+// Two things in the April pages are corrected besides the note, because leaving them would mislead: buttons that
+// invite a purchase say that the sale is closed, and links to places on the old home page lead to where it is kept.
+const correct = (html) =>
+  html
+    .replace(/(<a href="mint\.html"[^>]*>)[^<]*(<\/a>)/g, "$1Licence sale closed$2")
+    .replace(/href="index\.html(#[a-z]+)"/g, 'href="protocol-home-2026-04.html$1"');
+for (const file of LEGACY) put(file, withNote(correct(fs.readFileSync(path.join(ROOT, file), "utf8")), file));
 // The home page of April 2026, byte for byte apart from the note and a canonical address of its own.
 {
   const old = fs.readFileSync(path.join(SRC, "legacy", "index-2026-04-24.html"), "utf8");
   const moved = old
     .replace('<meta property="og:url" content="https://bccs.bio">', '<meta property="og:url" content="https://bccs.bio/protocol-home-2026-04.html">\n<link rel="canonical" href="https://bccs.bio/protocol-home-2026-04.html">')
     .replace('<a href="#" class="nav-logo">BCCS</a>', '<a href="/" class="nav-logo">BCCS</a>');
-  if (moved === old) throw new Error("the April home page no longer matches what the build expects");
-  put("protocol-home-2026-04.html", withNote(moved, "protocol-home-2026-04.html"));
+  // The application form is part of the sale and is closed with it: its button is dead and its script sends nothing.
+  const closed = correct(moved)
+    .replace('<button class="form-submit" onclick="submitApplication()">Submit Application</button>', '<button class="form-submit" type="button" disabled style="opacity:.55;cursor:not-allowed">Applications are closed</button>')
+    .replace(/async function submitApplication\(\) \{[\s\S]*?\n  \}\n/, "// submitApplication() was removed on 27 December 2026: applications are closed.\n")
+    .replace("Alpha<small>Application open</small>", "Alpha<small>Closed</small>");
+  if (moved === old || /formspree|submitApplication\(\)"/.test(closed) || !closed.includes("Applications are closed") || closed.includes("Application open")) throw new Error("the April home page no longer matches what the build expects");
+  put("protocol-home-2026-04.html", withNote(closed, "protocol-home-2026-04.html"));
 }
 
 // ---- files for crawlers -------------------------------------------------------------------------------
 const listed = [
   ...pages.filter((p) => !p.noindex).map((p) => [p.path === "index.html" ? "/" : "/" + p.path.replace(/index\.html$/, ""), p.updated ?? site.updated, p.priority ?? "0.7"]),
-  ...LEGACY.filter((f) => f !== "mint.html").map((f) => ["/" + f, "2026-04-24", "0.2"]),
+  ...LEGACY.map((f) => ["/" + f, "2026-04-24", "0.2"]),
   ["/protocol-home-2026-04.html", "2026-04-24", "0.2"],
 ];
 put(

@@ -10,7 +10,11 @@ owner: Estonian.
 - Generated files are never edited by hand. Change `_src/`, run `node _src/build.mjs`, then
   `node _src/tools/check.mjs` and `node _src/tools/browser-check.mjs`, and commit sources and output together.
 - The documents of the protocol concept (April 2026) keep their addresses and their text. The build adds a status
-  note and nothing else. Removing a document, closing the licence page or changing a price is the owner's decision.
+  note, relabels purchase buttons and repairs links, and changes nothing else. Removing a document or changing a
+  price is the owner's decision. The node licence sale is closed since 27 December 2026 (owner's decision); reopening
+  it is his alone, and `check.mjs` fails if a page can take a payment or a licence application.
+- Prices are in `_src/site.json`. When the third pilot site check is confirmed, set `prices.site_check.pilot_open` to
+  false and rebuild.
 - Figures about the demonstrator come from `_src/data/c01-public-record.json` (`node _src/tools/snapshot.mjs`).
   C-01 is INSUFFICIENT_EVIDENCE: no extent figure or range for the site appears anywhere.
 - No external action without a specific instruction: no DNS change, no form-service or analytics account, no

@@ -33,9 +33,9 @@ ${pageHead({
               <select id="f-need" name="need">
                 <option value="unsure">Not sure yet</option>
                 <option value="site-check">Site evidence check</option>
-                <option value="review">Evidence readiness review</option>
-                <option value="room">Evidence room for a programme</option>
-                <option value="question">One question, answered in writing</option>
+                <option value="review">Verification readiness review</option>
+                <option value="programme">Institutional evidence programme</option>
+                <option value="question">Written evidence assessment (one question)</option>
                 <option value="review-us">I would like to review your method</option>
                 <option value="other">Something else</option>
               </select>
@@ -98,13 +98,13 @@ ${pageHead({
           <div class="trap" aria-hidden="true"><label for="f-website">Leave this field empty</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
           <div class="form__foot">
             <button class="btn" type="submit">${direct ? "Send the request" : "Write the request as an email"}</button>
-            <p>${direct ? `Your request goes to ${e(site.contact.email)}.` : `This puts your answers into an email addressed to ${e(site.contact.email)}, which you send from your own mail. Nothing is transmitted by this page.`} How it is handled: <a href="/privacy.html">privacy</a>.</p>
+            <p>${direct ? `Your request reaches us by email through the form service Formspree. No account and no wallet are needed. If direct sending is not available, the page gives you the text to send from your own mail.` : `This puts your answers into an email addressed to ${e(site.contact.email)}, which you send from your own mail. Nothing is transmitted by this page.`} How it is handled: <a href="/privacy.html">privacy</a>.</p>
           </div>
           <div class="form__status" id="enquiry-status" role="status" aria-live="polite"></div>
           <noscript><p class="note note--refuse">This form needs JavaScript. Without it, write to <a href="mailto:${e(site.contact.email)}">${e(site.contact.email)}</a> with the same points.</p></noscript>
         </form>
       </div>
-      <aside>
+      <div>
         <div class="card" style="margin-bottom:1.1rem">
           <h2 style="font-size:1.35rem">Or write directly</h2>
           <p><a href="mailto:${e(site.contact.email)}"><strong>${e(site.contact.email)}</strong></a></p>
@@ -120,7 +120,7 @@ ${pageHead({
           </ol>
           <p class="small muted">If no reply arrives in that time, something failed on our side. Please write again to the address above.</p>
         </div>
-      </aside>
+      </div>
     </div>
   </div>
 </section>

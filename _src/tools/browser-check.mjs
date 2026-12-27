@@ -32,8 +32,8 @@ const server = http.createServer((req, res) => {
 await new Promise((r) => server.listen(0, "127.0.0.1", r));
 const origin = `http://127.0.0.1:${server.address().port}`;
 
-const FRESH = ["", "observatory.html", "services.html", "method.html", "use-cases.html", "company.html", "protocol.html", "contact.html", "privacy.html", "evidence-readiness-checklist.html", "insights/", "insights/what-a-refusal-looks-like.html", "insights/integrity-is-not-validity.html", "no-such-page.html"];
-const LEGACY = ["protocol-home-2026-04.html", "mint.html", "not-carbon.html", "terms.html"];
+const FRESH = ["", "observatory.html", "services.html", "method.html", "use-cases.html", "company.html", "protocol.html", "contact.html", "mint.html", "privacy.html", "evidence-readiness-checklist.html", "insights/", "insights/what-a-refusal-looks-like.html", "insights/integrity-is-not-validity.html", "no-such-page.html"];
+const LEGACY = ["protocol-home-2026-04.html", "not-carbon.html", "audit.html", "terms.html"];
 const WIDTHS = [320, 360, 390, 430, 768, 1024, 1280, 1440];
 const problems = [];
 let checks = 0;
@@ -43,6 +43,7 @@ const ok = (cond, what) => {
 };
 
 const browser = await chromium.launch();
+if (site.form.endpoint) console.log(`form service configured: ${site.form.endpoint} (never called by these checks)`);
 const watch = (page, label, allowHosts = []) => {
   const seen = [];
   page.on("console", (m) => m.type() === "error" && !/Failed to load resource.*404/.test(m.text()) && seen.push(`console: ${m.text()}`));
@@ -59,7 +60,7 @@ const watch = (page, label, allowHosts = []) => {
 
 try {
   // ---- every page at every width ---------------------------------------------------------------------------
-  for (const width of WIDTHS) {
+  await Promise.all(WIDTHS.map(async (width) => {
     const ctx = await browser.newContext({ viewport: { width, height: 800 } });
     const page = await ctx.newPage();
     // The documents of April 2026 ask Google for their typefaces; that is theirs, and is not judged here.
@@ -78,6 +79,7 @@ try {
           .filter((el) => el.offsetParent !== null && el.getBoundingClientRect().width > 4 && !el.closest(".sr") && el.scrollWidth > el.clientWidth + 1 && getComputedStyle(el).display !== "inline")
           .map((el) => `${el.tagName.toLowerCase()}.${el.className} “${el.textContent.trim().slice(0, 30)}”`);
         const h1 = document.querySelector("h1");
+        for (const c of document.querySelectorAll(".table caption")) if (c.getBoundingClientRect().width < 200) clipped.push(`caption squeezed to ${Math.round(c.getBoundingClientRect().width)}px`);
         return { scrollW: de.scrollWidth, clientW: de.clientWidth, clipped, h1Top: h1 ? h1.getBoundingClientRect().top : null, h1Count: document.querySelectorAll("h1").length };
       });
       if (fresh) {
@@ -102,7 +104,7 @@ try {
       flush();
     }
     await ctx.close();
-  }
+  }));
 
   // ---- menu -------------------------------------------------------------------------------------------------
   {
@@ -148,6 +150,11 @@ try {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 800 } });
     const page = await ctx.newPage();
     const flush = watch(page, "form");
+    // No test may reach the real form service: here the page is served as if none were configured.
+    await ctx.route(/\/contact\.html/, async (route) => {
+      const res = await route.fetch();
+      route.fulfill({ response: res, body: (await res.text()).replace(/data-endpoint="[^"]*"/, 'data-endpoint=""') });
+    });
     await page.goto(`${origin}/contact.html?need=review`, { waitUntil: "networkidle" });
     ok((await page.inputValue("#f-need")) === "review", "form: the request named in the address is not selected");
     await page.locator('button[type="submit"]').click();
@@ -165,7 +172,7 @@ try {
     ok((await page.locator("#enquiry-status a[data-open]").count()) === 0, "form: a robot is offered the email text");
     await page.fill("#f-website", "");
     await page.locator('button[type="submit"]').click();
-    if (!site.form.endpoint) {
+    {
       const href = await page.locator("#enquiry-status a[data-open]").getAttribute("href");
       ok(href && href.startsWith(`mailto:${site.contact.email}?subject=`) && href.includes("body="), "form: no email is prepared");
       const pre = await page.locator("#enquiry-status pre").textContent();
@@ -195,11 +202,11 @@ try {
     await page.locator('button[type="submit"]').click();
     await page.waitForFunction(() => document.getElementById("enquiry-status").textContent.length > 10);
     const said = await page.locator("#enquiry-status").textContent();
-    ok(received && received.form === "bccs-enquiry" && received.email === "test.person@example.org" && received.need === "site-check" && !("website" in received), `form service (${works ? "working" : "failing"}): the service did not receive the request`);
+    ok(received && received.form === "bccs-enquiry" && received.email === "test.person@example.org" && received.need === "site-check" && received._subject === "BCCS request: Site evidence check (Example Programme)" && !("website" in received), `form service (${works ? "working" : "failing"}): the service did not receive the request`);
     if (works) {
       ok(/Received\./.test(said) && (await page.inputValue("#f-name")) === "", "form service: no acknowledgement after a confirmed delivery");
     } else {
-      ok(/did not confirm receipt/.test(said) && (await page.locator("#enquiry-status a[data-open]").count()) === 1, "form service: a failed delivery is not turned into an email to send");
+      ok(/has not been confirmed as received/.test(said) && (await page.locator("#enquiry-status a[data-open]").count()) === 1, "form service: a failed delivery is not turned into an email to send");
       ok((await page.inputValue("#f-name")) === "Test Person", "form service: the answers are lost after a failed delivery");
     }
     await ctx.close();
@@ -228,7 +235,7 @@ try {
   // ---- accessibility rules ----------------------------------------------------------------------------------
   if (process.env.AXE) {
     const axe = fs.readFileSync(process.env.AXE, "utf8");
-    for (const width of [390, 1280]) {
+    await Promise.all([390, 1280].map(async (width) => {
       const ctx = await browser.newContext({ viewport: { width, height: 800 } });
       const page = await ctx.newPage();
       for (const p of FRESH.filter((x) => x !== "no-such-page.html")) {
@@ -240,7 +247,7 @@ try {
         ok(res.violations.length === 0, `accessibility ${width}px /${p}: ${res.violations.map((v) => `${v.id} (${v.impact}, ${v.nodes.length}): ${v.nodes[0].target.join(" ")}`).join("; ")}`);
       }
       await ctx.close();
-    }
+    }));
   }
 } finally {
   await browser.close();

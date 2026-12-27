@@ -49,7 +49,7 @@ ${pageHead({
         <h2>The name</h2>
         <p>Earlier documents expand the letters BCCS in more than one way. On this site BCCS is used as a name, and the service is described by what it does.</p>
       </div>
-      <aside>
+      <div>
         <div class="card" style="margin-bottom:1.1rem">
           <h3>At a glance</h3>
           <dl class="spec" style="grid-template-columns:minmax(0,1fr)">
@@ -64,7 +64,7 @@ ${pageHead({
           <h3>Other things KRYONIS publishes</h3>
           <p class="small">KRYONIS is a studio with several lines of work. Its own account of which parts operate and which do not is at ${out(c.status_page, "Operating Status &amp; Proof")}.</p>
         </div>
-      </aside>
+      </div>
     </div>
   </div>
 </section>

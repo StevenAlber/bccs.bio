@@ -57,33 +57,33 @@ export default (ctx) => {
   <div class="wrap">
     <div class="band__head">
       ${eyebrow("What you can commission")}
-      <h2 id="offer-h">Three fixed-scope services and one small first step</h2>
-      <p>Each ends in a written deliverable. The fee is the same whatever the answer turns out to be.</p>
+      <h2 id="offer-h">Start with one question for ${e(p.question.amount)}</h2>
+      <p>Every engagement ends in a written deliverable at a price stated beforehand. The fee is the same whatever the answer turns out to be.</p>
     </div>
     <div class="grid grid--3">
       <div class="card">
         <p class="card__kicker">One site, one period, one question</p>
-        <h3>Site evidence check</h3>
+        <h3>${e(p.site_check.name)}</h3>
         <p>An independent, dated answer to one area question before a verification, a rating, a tender or a report to a funder. From open Sentinel-1 and Sentinel-2 data, under a method you see before the data is opened.</p>
-        <p class="card__price"><strong>${e(p.site_check.amount || "Fixed price per site")}</strong>${p.site_check.amount ? "Per site and period, fixed." : "Stated in the written scope before any work starts."} Run as a pilot: the method has one public run and no field validation yet.</p>
+        <p class="card__price"><strong>${e(p.site_check.pilot_open ? p.site_check.pilot_amount : p.site_check.amount)}</strong>${p.site_check.pilot_open ? `For each of the first three pilot engagements; ${e(p.site_check.amount)} after that. The method has one public run and no field validation yet.` : "Per site and period, fixed. The method has no field validation yet."}</p>
         <p class="card__more">${more("/services.html#site-check", "What you receive")}</p>
       </div>
       <div class="card">
         <p class="card__kicker">Before verification, rating or a funding decision</p>
-        <h3>Evidence readiness review</h3>
+        <h3>${e(p.review.name)}</h3>
         <p>You send the claims and the material behind them. You receive each claim marked as supported, not supported or not checkable, and the gaps in order of consequence.</p>
         <p class="card__price"><strong>${e(p.review.amount)}</strong>Fixed. Delivered 21 days after the material arrives.</p>
         <p class="card__more">${more("/services.html#review", "What you receive")}</p>
       </div>
       <div class="card">
         <p class="card__kicker">Your records, kept the way ours are</p>
-        <h3>Evidence room</h3>
-        <p>A dedicated installation of the software behind the Observatory: immutable records, intake that checks every byte, controlled publication, an audit trail and a public reading room.</p>
+        <h3>${e(p.programme.name)}</h3>
+        <p>Scheduled checks and reviews, kept in a dedicated installation of the software behind the Observatory: immutable records, intake that checks every byte, controlled publication, an audit trail and a public reading room.</p>
         <p class="card__price"><strong>By written proposal</strong>One installation per programme. Not a self-service product.</p>
-        <p class="card__more">${more("/services.html#room", "What it includes")}</p>
+        <p class="card__more">${more("/services.html#programme", "What it includes")}</p>
       </div>
     </div>
-    <p class="note note--plain" style="margin-top:1.1rem"><strong>Not sure which of these fits?</strong> Put one question in writing and receive a written answer with its reasoning in five working days, for ${e(p.question.amount)}. ${more("/services.html#question", "One question, answered")}</p>
+    <p class="note note--plain" style="margin-top:1.1rem"><strong>Not sure which of these fits?</strong> Put one question in writing and receive a written answer with its reasoning in five working days, for ${e(p.question.amount)}. ${more("/services.html#question", p.question.name)}</p>
   </div>
 </section>
 

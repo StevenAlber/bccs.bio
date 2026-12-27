@@ -1,362 +1,113 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-GB">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BCCS — Acquire Node License</title>
-<meta name="description" content="Acquire a BCCS Node License on Base L2.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root{--bg:#0A0C0B;--bg-elevated:#111413;--bg-card:#161A18;--border:#1E2422;--border-accent:#2A3A30;--text:#E8EBE9;--text-dim:#7A8580;--text-muted:#4A5550;--green:#3ECF8E;--green-dim:#1B4D3E;--green-glow:rgba(62,207,142,0.12);--bronze:#C4982A;--red:#EF4444}
-  *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth;font-size:16px}
-  body{font-family:'DM Sans',-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
-  body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:9999}
-  .grid-bg{position:fixed;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:80px 80px;opacity:0.3;pointer-events:none;z-index:0;mask-image:radial-gradient(ellipse 60% 50% at 50% 30%,black 0%,transparent 100%)}
-  nav{position:fixed;top:0;width:100%;z-index:100;padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;background:rgba(10,12,11,0.8);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
-  .nav-logo{font-family:'DM Mono',monospace;font-size:1.1rem;font-weight:500;color:var(--green);letter-spacing:0.15em;text-decoration:none}
-  .nav-links{display:flex;gap:2rem;align-items:center}
-  .nav-links a{color:var(--text-dim);text-decoration:none;font-size:0.85rem;font-weight:500;letter-spacing:0.03em;transition:color 0.2s}
-  .nav-links a:hover{color:var(--text)}
-  .nav-badge{font-family:'DM Mono',monospace;font-size:0.7rem;padding:0.35rem 0.7rem;border:1px solid var(--border-accent);border-radius:4px;color:var(--green);background:var(--green-glow);letter-spacing:0.05em}
-  .content{position:relative;z-index:1;max-width:780px;margin:0 auto;padding:8rem 2rem 4rem}
-  .page-tag{font-family:'DM Mono',monospace;font-size:0.75rem;color:var(--green);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:1.5rem}
-  .page-tag span{display:inline-block;padding:0.3rem 0.6rem;border:1px solid var(--border-accent);border-radius:3px;background:var(--green-glow);margin-right:0.5rem}
-  h1{font-family:'Instrument Serif',Georgia,serif;font-size:clamp(1.8rem,3.5vw,2.5rem);font-weight:400;line-height:1.2;margin-bottom:1rem}
-  h1 em{font-style:italic;color:var(--green)}
-  .lead{font-size:1rem;color:var(--text-dim);line-height:1.7;margin-bottom:3rem;max-width:600px}
-  .stepper{counter-reset:step;margin-bottom:3rem}
-  .step{counter-increment:step;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:2rem;margin-bottom:1rem;transition:border-color 0.3s}
-  .step.active{border-color:var(--green)}
-  .step.done{border-color:var(--green-dim);opacity:0.6}
-  .step-header{display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
-  .step-num{font-family:'DM Mono',monospace;font-size:0.7rem;font-weight:500;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--bg);border:1px solid var(--border-accent);color:var(--text-muted);flex-shrink:0}
-  .step.active .step-num{background:var(--green);color:#0A0C0B;border-color:var(--green)}
-  .step.done .step-num{background:var(--green-dim);color:var(--green);border-color:var(--green-dim)}
-  .step-num::before{content:counter(step)}.step.done .step-num::before{content:'✓'}
-  .step-title{font-size:1rem;font-weight:600}
-  .step-body{color:var(--text-dim);font-size:0.88rem;line-height:1.65}
-  .step-body p{margin-bottom:0.8rem}.step-body p:last-child{margin-bottom:0}
-  .step-body a{color:var(--green);text-decoration:none;border-bottom:1px solid transparent;transition:border-color 0.2s}
-  .step-body a:hover{border-bottom-color:var(--green)}
-  .step-body strong{color:var(--text)}
-  .step-body code{font-family:'DM Mono',monospace;font-size:0.8rem;color:var(--text);background:var(--bg);padding:0.15rem 0.5rem;border-radius:3px;word-break:break-all}
-  .step-action{margin-top:1.2rem}
-  .btn{display:inline-flex;align-items:center;gap:0.5rem;padding:0.75rem 1.8rem;background:var(--green);color:#0A0C0B;font-weight:700;font-size:0.85rem;border:none;border-radius:6px;cursor:pointer;text-decoration:none;transition:all 0.25s;font-family:'DM Sans',sans-serif}
-  .btn:hover{background:#4FE09F;box-shadow:0 0 30px rgba(62,207,142,0.3)}
-  .btn:disabled{opacity:0.4;cursor:not-allowed;box-shadow:none}
-  .btn-outline{background:transparent;border:1px solid var(--border-accent);color:var(--text-dim);font-weight:500}
-  .btn-outline:hover{border-color:var(--text-dim);color:var(--text);background:transparent;box-shadow:none}
-  .tier-grid{display:grid;grid-template-columns:1fr;gap:0.5rem;margin-top:1rem}
-  .tier-option{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:1.2rem 1.5rem;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;justify-content:space-between}
-  .tier-option:hover{border-color:var(--border-accent)}
-  .tier-option.selected{border-color:var(--green);background:var(--green-glow)}
-  .tier-option.disabled{opacity:0.35;cursor:not-allowed}
-  .tier-name{font-weight:600;font-size:0.95rem}
-  .tier-meta{font-family:'DM Mono',monospace;font-size:0.8rem;color:var(--text-dim);text-align:right}
-  .tier-meta .price{color:var(--text);font-size:0.95rem;font-weight:500}
-  .tier-tag{font-size:0.65rem;color:var(--green);letter-spacing:0.08em;text-transform:uppercase}
-  .tier-tag.coming{color:var(--text-muted)}
-  .wallet-status{font-family:'DM Mono',monospace;font-size:0.78rem;color:var(--text-dim);background:var(--bg);padding:0.5rem 0.8rem;border-radius:4px;display:inline-block;margin-top:0.5rem}
-  .wallet-status.connected{color:var(--green)}.wallet-status.error{color:var(--red)}
-  .tx-status{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:1.5rem;margin-top:1rem;display:none}
-  .tx-status.show{display:block}
-  .tx-status .label{font-family:'DM Mono',monospace;font-size:0.72rem;color:var(--text-muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.3rem}
-  .tx-status .value{font-size:0.88rem;color:var(--text-dim)}.tx-status .value a{color:var(--green);text-decoration:none}
-  .info-box{background:var(--bg-card);border-left:3px solid var(--green-dim);border-radius:0 6px 6px 0;padding:1.2rem;margin:1rem 0}
-  .info-box p{font-size:0.82rem;color:var(--text-muted);line-height:1.6}.info-box strong{color:var(--text-dim)}
-  .wallet-options{display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;margin-top:1rem}
-  .wallet-opt{display:flex;flex-direction:column;align-items:center;gap:0.5rem;padding:1.2rem;background:var(--bg);border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:all 0.2s;text-decoration:none;color:var(--text)}
-  .wallet-opt:hover{border-color:var(--green);background:var(--green-glow)}
-  .wallet-opt img{width:40px;height:40px;border-radius:8px}
-  .wallet-opt span{font-size:0.82rem;font-weight:500}
-  .wallet-opt small{font-size:0.7rem;color:var(--text-muted)}
-  .mini-faq{margin-top:3rem}.mini-faq h2{font-family:'Instrument Serif',Georgia,serif;font-size:1.3rem;font-weight:400;margin-bottom:1rem}
-  .faq-item{border-bottom:1px solid var(--border);padding:1rem 0}
-  .faq-q{font-weight:600;font-size:0.9rem;margin-bottom:0.4rem}.faq-a{font-size:0.85rem;color:var(--text-dim);line-height:1.6}.faq-a a{color:var(--green);text-decoration:none}
-  .disclaimer-box{background:var(--bg-card);border-left:3px solid var(--green-dim);border-radius:0 6px 6px 0;padding:1.2rem;margin:3rem 0 0}
-  .disclaimer-box p{font-size:0.75rem;color:var(--text-muted);line-height:1.6}
-  footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:3rem 2rem}
-  .footer-inner{max-width:780px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
-  .footer-brand{font-family:'DM Mono',monospace;font-size:0.8rem;color:var(--text-muted)}.footer-brand a{color:var(--text-dim);text-decoration:none}
-  .footer-links{display:flex;gap:1.5rem}.footer-links a{font-size:0.8rem;color:var(--text-muted);text-decoration:none;transition:color 0.2s}.footer-links a:hover{color:var(--text-dim)}
-  @media(max-width:768px){nav{padding:0.8rem 1.2rem}.nav-links a:not(.nav-badge){display:none}.content{padding:7rem 1.2rem 3rem}.step{padding:1.5rem}.wallet-options{grid-template-columns:1fr}}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Node licence sale: closed · BCCS</title>
+<meta name="description" content="The sale of BCCS node licences is closed. It stays closed until the network that a licence refers to exists and operates.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0f2d2a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BCCS">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Node licence sale: closed">
+<meta property="og:description" content="The sale of BCCS node licences is closed. It stays closed until the network that a licence refers to exists and operates.">
+<meta property="og:url" content="https://bccs.bio/mint.html">
+<meta property="og:image" content="https://bccs.bio/share-card.png?v=36c451dbfc">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BCCS. Evidence for coastal ecosystem claims that a third party can re-run, and that refuses when it should.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Node licence sale: closed">
+<meta name="twitter:description" content="The sale of BCCS node licences is closed. It stays closed until the network that a licence refers to exists and operates.">
+<meta name="twitter:image" content="https://bccs.bio/share-card.png?v=36c451dbfc">
+<meta name="twitter:image:alt" content="BCCS. Evidence for coastal ecosystem claims that a third party can re-run, and that refuses when it should.">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className="js"</script>
+<link rel="stylesheet" href="/assets/site.css?v=208e85b550">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Organization","@id":"https://bccs.bio/#organisation","name":"BCCS","legalName":"KRYONIS Sovereign Systems Limited","url":"https://bccs.bio/","logo":"https://bccs.bio/apple-touch-icon.png","email":"hq@kryonis.global","description":"Re-runnable satellite evidence records for mangrove and coastal ecosystem claims.","parentOrganization":{"@type":"Organization","name":"KRYONIS Sovereign Systems Limited","url":"https://kryonis.global/"},"sameAs":["https://observatory.bccs.bio/","https://kryonis.global/"]}]</script>
 </head>
 <body>
-<!-- status-note:start (written by _src/build.mjs) -->
-<style>
-.bccs-status{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;background:#fff3d1;color:#3d2a00;border-top:2px solid #e3c36d;font:500 14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:10px 16px;box-shadow:0 -6px 20px rgba(0,0,0,.25)}
-.bccs-status p{margin:0 auto;max-width:1100px}
-.bccs-status strong{font-weight:700}
-.bccs-status a{color:#3d2a00;text-decoration:underline;text-underline-offset:2px;font-weight:600;white-space:nowrap}
-body{padding-bottom:96px}
-@media (max-width:640px){.bccs-status{font-size:13px;padding:9px 12px}body{padding-bottom:150px}}
-@media print{.bccs-status{position:static}}
-</style>
-<aside class="bccs-status" role="note" aria-label="Status of this page">
-<p><strong>Protocol concept, April 2026.</strong> This page describes a design. No verification network is operating and no asset has been verified through it. A licence gives no income and no refund. <a href="/protocol.html">Status of every part</a> · <a href="/">What works today</a></p>
-</aside>
-<!-- status-note:end -->
-<div class="grid-bg"></div>
-<nav>
-  <a href="index.html" class="nav-logo">BCCS</a>
-  <div class="nav-links">
-    <a href="index.html">Home</a>
-    <a href="index.html#protocol">Protocol</a>
-    <a href="index.html#docs">Docs</a>
-    <a href="audit.html">Audit</a>
-    <span class="nav-badge">BASE L2</span>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap site-head__in">
+    <a class="brand" href="/"><svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" fill="#0f2d2a"/><path d="M7 21.5c3.2-5.5 6.1-8.2 9-8.2s5.8 2.7 9 8.2" fill="none" stroke="#9be2bd" stroke-width="2.2" stroke-linecap="round"/><path d="M11 21.5c1.7-2.6 3.3-3.9 5-3.9s3.3 1.3 5 3.9" fill="none" stroke="#bb8657" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="9.2" r="1.8" fill="#9be2bd"/></svg><span class="brand__name">BCCS</span><span class="brand__what">Evidence services</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-btn__bars" aria-hidden="true"></span><span class="menu-btn__label">Menu</span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul><li><a href="/observatory.html">Live record</a></li><li><a href="/services.html">Services and prices</a></li><li><a href="/method.html">Method and limits</a></li><li><a href="/use-cases.html">Who it is for</a></li><li><a href="/insights/">Notes</a></li><li><a href="/company.html">Company</a></li></ul>
+      <a class="btn btn--small" href="/contact.html">Request a proposal</a>
+    </nav>
   </div>
-</nav>
-<div class="content">
-  <div class="page-tag"><span>ACQUIRE</span> NODE LICENSE</div>
-  <h1>Get your <em>Node License</em></h1>
-  <p class="lead">Follow these steps to acquire a BCCS Infrastructure Access License. Works on mobile and desktop.</p>
+</header>
+<main id="main" tabindex="-1">
 
-  <div class="stepper">
-    <!-- STEP 1 -->
-    <div class="step active" id="step1">
-      <div class="step-header"><div class="step-num"></div><div class="step-title">Get a Crypto Wallet</div></div>
-      <div class="step-body">
-        <p>You need a crypto wallet. If you don't have one, download one of these:</p>
-        <div class="wallet-options">
-          <a href="https://www.coinbase.com/wallet" target="_blank" rel="noopener noreferrer" class="wallet-opt">
-            <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="20" fill="#0052FF"/><path d="M20 8C13.37 8 8 13.37 8 20s5.37 12 12 12 12-5.37 12-12S26.63 8 20 8zm-2.5 16.5h5c.83 0 1.5-.67 1.5-1.5v-6c0-.83-.67-1.5-1.5-1.5h-5c-.83 0-1.5.67-1.5 1.5v6c0 .83.67 1.5 1.5 1.5z" fill="white"/></svg>
-            <span>Coinbase Wallet</span>
-            <small>Easiest for beginners</small>
-          </a>
-          <a href="https://metamask.io/download/" target="_blank" rel="noopener noreferrer" class="wallet-opt">
-            <svg width="40" height="40" viewBox="0 0 40 40"><rect width="40" height="40" rx="8" fill="#F6851B"/><text x="20" y="26" text-anchor="middle" fill="white" font-size="18" font-weight="bold" font-family="sans-serif">M</text></svg>
-            <span>MetaMask</span>
-            <small>Most popular</small>
-          </a>
-        </div>
-        <div class="info-box" style="margin-top:1rem;">
-          <p><strong>What is a wallet?</strong> A digital account you fully control. Nobody else has access. It stores your digital assets and lets you interact with blockchain apps.</p>
-        </div>
-      </div>
+<header class="page-head"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">BCCS</a></li><li><a href="/protocol.html">Protocol research</a></li><li aria-current="page">Node licence sale</li></ol></nav><p class="eyebrow">Protocol research · concept</p><h1>The node licence sale is closed</h1><p class="lead">Since 27 December 2026 no licence is offered here and no application is taken. A node licence refers to a verification network that does not operate yet. The sale stays closed until that network exists.</p></div></header>
+<section class="band">
+  <div class="wrap narrow">
+    <div class="note note--refuse">
+      <h2 style="font-size:1.3rem">Do not send payment</h2>
+      <p>This site no longer connects to a wallet and asks for no payment in any digital asset. If a message, a page or a person offers you a BCCS licence or token, it does not come from us.</p>
     </div>
-
-    <!-- STEP 2 -->
-    <div class="step" id="step2">
-      <div class="step-header"><div class="step-num"></div><div class="step-title">Get USDC on Base</div></div>
-      <div class="step-body">
-        <p>You need <strong>$1,000 USDC</strong> on the <strong>Base</strong> network, plus a tiny amount of ETH (under $0.10) for fees.</p>
-        <p><strong>In Coinbase Wallet:</strong> tap "Buy" → select USDC → choose Base → pay with card.</p>
-        <p><strong>From Coinbase exchange:</strong> send USDC to your wallet → select <strong>Base</strong> as network.</p>
-        <p><strong>From Ethereum:</strong> bridge via <a href="https://bridge.base.org" target="_blank" rel="noopener noreferrer">bridge.base.org</a></p>
-      </div>
-    </div>
-
-    <!-- STEP 3 -->
-    <div class="step" id="step3">
-      <div class="step-header"><div class="step-num"></div><div class="step-title">Connect &amp; Mint</div></div>
-      <div class="step-body">
-        <div class="tier-grid">
-          <div class="tier-option selected" data-tier="0" data-price="1000"><div><div class="tier-name">Alpha Tier</div><div class="tier-tag">OPEN — 500 licenses</div></div><div class="tier-meta"><div class="price">$1,000</div><div>USDC</div></div></div>
-          <div class="tier-option disabled" data-tier="1"><div><div class="tier-name">Beta Tier</div><div class="tier-tag coming">COMING SOON — 1,000</div></div><div class="tier-meta"><div class="price">$1,500</div><div>USDC</div></div></div>
-          <div class="tier-option disabled" data-tier="2"><div><div class="tier-name">Gamma Tier</div><div class="tier-tag coming">COMING SOON — 2,000</div></div><div class="tier-meta"><div class="price">$2,200</div><div>USDC</div></div></div>
-          <div class="tier-option disabled" data-tier="3"><div><div class="tier-name">Delta Tier</div><div class="tier-tag coming">COMING SOON — 3,000</div></div><div class="tier-meta"><div class="price">$3,000</div><div>USDC</div></div></div>
-          <div class="tier-option disabled" data-tier="4"><div><div class="tier-name">Epsilon Tier</div><div class="tier-tag coming">COMING SOON — 5,000</div></div><div class="tier-meta"><div class="price">$3,500</div><div>USDC</div></div></div>
-        </div>
-
-        <div class="step-action" id="actionArea"></div>
-        <div id="walletStatus" class="wallet-status" style="display:none;"></div>
-        <div id="txStatus" class="tx-status"><div class="label">Transaction</div><div class="value" id="txValue"></div></div>
-
-        <div class="info-box" style="margin-top:1.5rem;">
-          <p><strong>How it works:</strong> You'll approve two transactions. First — USDC spend approval ($1,000). Second — mint your soulbound Node License NFT. Once confirmed, the license appears in your wallet.</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- STEP 4 -->
-    <div class="step" id="step4">
-      <div class="step-header"><div class="step-num"></div><div class="step-title">You're a Node Operator</div></div>
-      <div class="step-body">
-        <p>Your soulbound Node License is in your wallet. It cannot be transferred or sold.</p>
-        <p><strong>Next:</strong> When the verification network launches, you'll operate a node, process verification requests, and earn $BCCS tokens for honest work.</p>
-      </div>
-    </div>
+    <h2 style="margin-top:2rem">If you applied or paid earlier</h2>
+    <p>Write to <a href="mailto:hq@kryonis.global">hq@kryonis.global</a> with the date and the wallet address you used. Never send a private key or a recovery phrase; nobody here will ask for one.</p>
+    <h2>What continues</h2>
+    <ul>
+      <li>The protocol remains a line of research. Its documents and the state of every part are on the <a href="/protocol.html">protocol research</a> page.</li>
+      <li>The evidence service does not depend on it and is paid by invoice: <a href="/services.html">services and prices</a>.</li>
+    </ul>
   </div>
+</section>
 
-  <div class="mini-faq">
-    <h2>Common Questions</h2>
-    <div class="faq-item"><div class="faq-q">Never used crypto before?</div><div class="faq-a">Start with Coinbase Wallet — buy USDC with a bank card. Zero to Node License in ~15 minutes.</div></div>
-    <div class="faq-item"><div class="faq-q">Is this an investment?</div><div class="faq-a">No. A Node License is a software permit. You earn tokens through work, not by holding. No guaranteed return.</div></div>
-    <div class="faq-item"><div class="faq-q">Can I sell my license?</div><div class="faq-a">No. Soulbound = non-transferable. Prevents speculation, ensures committed operators.</div></div>
-    <div class="faq-item"><div class="faq-q">Do I need to be whitelisted?</div><div class="faq-a">Yes. Apply on the <a href="index.html#apply">BCCS homepage</a> first.</div></div>
-    <div class="faq-item"><div class="faq-q">What does a node do?</div><div class="faq-a">Processes biological asset verification requests using satellite, sensor, and inspection data. Honest work earns $BCCS. Dishonest submissions are penalized.</div></div>
+</main>
+<footer class="site-foot">
+  <div class="wrap site-foot__in">
+    <div class="site-foot__who">
+      <p class="site-foot__brand"><svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" fill="#0f2d2a"/><path d="M7 21.5c3.2-5.5 6.1-8.2 9-8.2s5.8 2.7 9 8.2" fill="none" stroke="#9be2bd" stroke-width="2.2" stroke-linecap="round"/><path d="M11 21.5c1.7-2.6 3.3-3.9 5-3.9s3.3 1.3 5 3.9" fill="none" stroke="#bb8657" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="9.2" r="1.8" fill="#9be2bd"/></svg><span>BCCS</span></p>
+      <p>Evidence records for coastal ecosystem claims: fixed before the data is opened, stored with their digests, re-runnable, and able to refuse.</p>
+      <p>KRYONIS Sovereign Systems Limited, Hong Kong SAR.<br><a href="mailto:hq@kryonis.global">hq@kryonis.global</a></p>
+    </div>
+    <nav aria-label="Evidence services">
+      <h2>Evidence services</h2>
+      <ul>
+        <li><a href="/observatory.html">The live record</a></li>
+        <li><a href="/services.html">Services and prices</a></li>
+        <li><a href="/method.html">Method and limits</a></li>
+        <li><a href="/use-cases.html">Who it is for</a></li>
+        <li><a href="/evidence-readiness-checklist.html">Evidence readiness checklist</a></li>
+        <li><a href="/contact.html">Request a proposal</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Reading">
+      <h2>Reading</h2>
+      <ul>
+        <li><a href="/insights/">Notes</a></li>
+        <li><a href="https://observatory.bccs.bio/" rel="noopener">BCCS Evidence Observatory<svg class="ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr"> (opens observatory.bccs.bio)</span></a></li>
+        <li><a href="/protocol.html">Protocol research (concept)</a></li>
+        <li><a href="https://kryonis.global/" rel="noopener">KRYONIS<svg class="ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr"> (opens kryonis.global)</span></a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Company">
+      <h2>Company</h2>
+      <ul>
+        <li><a href="/company.html">Who does the work</a></li>
+        <li><a href="/company.html#review">Review this work</a></li>
+        <li><a href="/privacy.html">Privacy</a></li>
+        <li><a href="/terms.html">Protocol terms</a></li>
+        <li><a href="/risk.html">Protocol risk disclosure</a></li>
+      </ul>
+    </nav>
   </div>
-
-  <div class="disclaimer-box">
-    <p>A BCCS Infrastructure Access License is a software permit, not an investment product. It does not include any verification unit allocation. Validator emissions begin only when the mainnet verification network is operational. KRYONIS Sovereign Systems Limited, Hong Kong SAR.</p>
-  </div>
-</div>
-
-<footer>
-  <div class="footer-inner">
-    <div class="footer-brand"><a href="https://kryonis.global">KRYONIS</a> Sovereign Systems Limited — Hong Kong &copy; 2026</div>
-    <div class="footer-links"><a href="index.html">BCCS</a><a href="audit.html">Audit</a><a href="terms.html">Terms</a><a href="risk.html">Risk</a><a href="privacy.html">Privacy</a></div>
+  <div class="wrap site-foot__base">
+    <p>An evidence record is not a certificate, a carbon credit, a verification under any standard or independent scientific validation. <a href="/method.html#words">What the words mean</a>.</p>
+    <p>© 2026 KRYONIS Sovereign Systems Limited · Page updated 2026-12-27</p>
   </div>
 </footer>
+<script defer src="/assets/site.js?v=fee9380fe7"></script>
 
-<script>
-// ═══════════════════════════════════════
-// BCCS MINT — Smart Connect
-// Detects: injected wallet (desktop extension / wallet browser)
-// Falls back: deeplink to wallet apps (mobile Safari/Chrome)
-// ═══════════════════════════════════════
-
-const NODE_LICENSE = '0x44B46f9D170ae8122cce71332884252934b66FBd';
-const USDC = '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913';
-const BASE_CHAIN = '0x2105';
-const USDC_DEC = 6;
-const SEL = { approve:'0x095ea7b3', balance:'0x70a08231', mint:'0xe6c190f9' };
-const pad = v => BigInt(v).toString(16).padStart(64,'0');
-const padA = a => a.toLowerCase().replace('0x','').padStart(64,'0');
-
-let userAddr = null, selTier = 0, selPrice = 1000;
-
-// Tier selection
-document.querySelectorAll('.tier-option:not(.disabled)').forEach(el => {
-  el.addEventListener('click', () => {
-    document.querySelectorAll('.tier-option').forEach(o => o.classList.remove('selected'));
-    el.classList.add('selected');
-    selTier = parseInt(el.dataset.tier);
-    selPrice = parseInt(el.dataset.price);
-  });
-});
-
-function showS(msg, type) {
-  const el = document.getElementById('walletStatus');
-  el.style.display = 'inline-block';
-  el.className = 'wallet-status' + (type ? ' ' + type : '');
-  el.textContent = msg;
-}
-function showTx(msg) {
-  const el = document.getElementById('txStatus');
-  el.classList.add('show');
-  document.getElementById('txValue').innerHTML = msg;
-}
-
-// Detect environment
-const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-const hasWallet = typeof window.ethereum !== 'undefined';
-const mintUrl = encodeURIComponent('https://bccs.bio/mint.html');
-
-// Build action buttons based on environment
-const actionArea = document.getElementById('actionArea');
-
-if (hasWallet) {
-  // Wallet detected (extension or wallet browser)
-  actionArea.innerHTML = `
-    <div style="display:flex;gap:0.8rem;flex-wrap:wrap;align-items:center;margin-top:1rem;">
-      <button class="btn" id="connectBtn" onclick="doConnect()">Connect Wallet</button>
-      <button class="btn" id="approveBtn" onclick="doApprove()" disabled>Approve USDC</button>
-      <button class="btn" id="mintBtn" onclick="doMint()" disabled>Acquire License</button>
-    </div>`;
-} else if (isMobile) {
-  // Mobile without wallet — show deeplinks
-  actionArea.innerHTML = `
-    <p style="color:var(--text-dim);font-size:0.88rem;margin-top:1rem;margin-bottom:0.8rem;"><strong style="color:var(--text);">Open this page in your wallet app:</strong></p>
-    <div class="wallet-options">
-      <a href="https://go.cb-w.com/dapp?cb_url=${mintUrl}" class="wallet-opt">
-        <svg width="32" height="32" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="20" fill="#0052FF"/><path d="M20 8C13.37 8 8 13.37 8 20s5.37 12 12 12 12-5.37 12-12S26.63 8 20 8zm-2.5 16.5h5c.83 0 1.5-.67 1.5-1.5v-6c0-.83-.67-1.5-1.5-1.5h-5c-.83 0-1.5.67-1.5 1.5v6c0 .83.67 1.5 1.5 1.5z" fill="white"/></svg>
-        <span>Open in Coinbase Wallet</span>
-      </a>
-      <a href="https://metamask.app.link/dapp/bccs.bio/mint.html" class="wallet-opt">
-        <svg width="32" height="32" viewBox="0 0 40 40"><rect width="40" height="40" rx="8" fill="#F6851B"/><text x="20" y="26" text-anchor="middle" fill="white" font-size="18" font-weight="bold" font-family="sans-serif">M</text></svg>
-        <span>Open in MetaMask</span>
-      </a>
-    </div>
-    <div class="info-box" style="margin-top:1rem;">
-      <p>Tap one of the buttons above. It will open this page inside your wallet app's browser, where you can connect and complete the purchase.</p>
-    </div>`;
-} else {
-  // Desktop without wallet extension
-  actionArea.innerHTML = `
-    <div class="info-box" style="margin-top:1rem;">
-      <p><strong>No wallet detected.</strong> Install the <a href="https://www.coinbase.com/wallet" target="_blank" rel="noopener noreferrer">Coinbase Wallet</a> or <a href="https://metamask.io" target="_blank" rel="noopener noreferrer">MetaMask</a> browser extension, then refresh this page.</p>
-    </div>`;
-}
-
-// Connect
-async function doConnect() {
-  const btn = document.getElementById('connectBtn');
-  try {
-    btn.textContent = 'Connecting...'; btn.disabled = true;
-    const accts = await window.ethereum.request({ method: 'eth_requestAccounts' });
-    userAddr = accts[0];
-    // Switch to Base
-    const chain = await window.ethereum.request({ method: 'eth_chainId' });
-    if (chain !== BASE_CHAIN) {
-      try { await window.ethereum.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: BASE_CHAIN }] }); }
-      catch(e) {
-        if (e.code === 4902) {
-          await window.ethereum.request({ method: 'wallet_addEthereumChain', params: [{ chainId: BASE_CHAIN, chainName: 'Base', nativeCurrency: { name:'ETH', symbol:'ETH', decimals:18 }, rpcUrls: ['https://mainnet.base.org'], blockExplorerUrls: ['https://basescan.org'] }] });
-        } else throw e;
-      }
-    }
-    const short = userAddr.slice(0,6)+'...'+userAddr.slice(-4);
-    // Balance
-    try {
-      const bData = SEL.balance + padA(userAddr);
-      const bRes = await window.ethereum.request({ method:'eth_call', params:[{to:USDC,data:bData},'latest'] });
-      const bal = parseInt(bRes,16) / 10**USDC_DEC;
-      if (bal < selPrice) showS(short+' · USDC: $'+bal.toFixed(2)+' — Need $'+selPrice,'error');
-      else showS(short+' · USDC: $'+bal.toFixed(2),'connected');
-    } catch(e) { showS('Connected: '+short,'connected'); }
-    btn.textContent = 'Connected ✓';
-    document.getElementById('approveBtn').disabled = false;
-  } catch(e) {
-    showS('Failed: '+(e.message||'rejected'),'error');
-    btn.textContent = 'Connect Wallet'; btn.disabled = false;
-  }
-}
-
-// Approve
-async function doApprove() {
-  const btn = document.getElementById('approveBtn');
-  try {
-    btn.textContent = 'Approving...'; btn.disabled = true;
-    const amt = BigInt(selPrice) * BigInt(10**USDC_DEC);
-    const data = SEL.approve + padA(NODE_LICENSE) + pad(amt);
-    const tx = await window.ethereum.request({ method:'eth_sendTransaction', params:[{ from:userAddr, to:USDC, data }] });
-    showTx('Approval: <a href="https://basescan.org/tx/'+tx+'" target="_blank" rel="noopener noreferrer">'+tx.slice(0,10)+'...'+tx.slice(-6)+'</a>');
-    btn.textContent = 'Approved ✓';
-    document.getElementById('mintBtn').disabled = false;
-  } catch(e) {
-    showS('Approval failed: '+(e.message||'rejected'),'error');
-    btn.textContent = 'Approve USDC'; btn.disabled = false;
-  }
-}
-
-// Mint
-async function doMint() {
-  const btn = document.getElementById('mintBtn');
-  try {
-    btn.textContent = 'Acquiring...'; btn.disabled = true;
-    const data = SEL.mint + pad(selTier);
-    const tx = await window.ethereum.request({ method:'eth_sendTransaction', params:[{ from:userAddr, to:NODE_LICENSE, data }] });
-    showTx('Acquire: <a href="https://basescan.org/tx/'+tx+'" target="_blank" rel="noopener noreferrer">'+tx.slice(0,10)+'...'+tx.slice(-6)+'</a> — License created!');
-    btn.textContent = 'Acquired ✓';
-    showS('Node License acquired! Check your wallet.','connected');
-    document.querySelectorAll('.step').forEach((s,i) => {
-      if(i<3){s.classList.remove('active');s.classList.add('done')} if(i===3)s.classList.add('active');
-    });
-  } catch(e) {
-    showS('Acquire failed: '+(e.message||'not whitelisted'),'error');
-    btn.textContent = 'Acquire License'; btn.disabled = false;
-  }
-}
-
-if (window.ethereum) {
-  window.ethereum.on('accountsChanged', () => location.reload());
-  window.ethereum.on('chainChanged', () => location.reload());
-}
-</script>
 </body>
 </html>

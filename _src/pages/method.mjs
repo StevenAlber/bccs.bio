@@ -80,13 +80,13 @@ ${pageHead({
         <p>Nothing in the registry is public until a named person approves a publication set. For a refused result the programme publishes no extent figure and no map from which one could be read.</p>
         <p>${out(`${obs}/method`, "The pre-registered method on the Observatory")}</p>
       </div>
-      <aside class="card" aria-labelledby="lim-h">
+      <section class="card" aria-labelledby="lim-h">
         <h2 id="lim-h" style="font-size:1.35rem">How independent the evidence is</h2>
         <p class="small muted">From the programme record, word for word:</p>
         <ul class="list-no">
           ${r.programme.independence_limits.map((x) => `<li>${e(x)}</li>`).join("\n          ")}
         </ul>
-      </aside>
+      </section>
     </div>
   </div>
 </section>

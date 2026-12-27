@@ -30,7 +30,7 @@ try {
   fail("build", String(err.stdout || err.message).trim());
 }
 
-const LEGACY = ["activation-sequence.html", "audit.html", "bioclearing.html", "data-sovereignty.html", "implementation.html", "mint.html", "not-carbon.html", "risk.html", "terms.html", "protocol-home-2026-04.html"];
+const LEGACY = ["activation-sequence.html", "audit.html", "bioclearing.html", "data-sovereignty.html", "implementation.html", "not-carbon.html", "risk.html", "terms.html", "protocol-home-2026-04.html"];
 const htmlFiles = [];
 (function walk(dir) {
   for (const name of fs.readdirSync(dir)) {
@@ -131,6 +131,12 @@ const NEVER = [
   /\bofficial partner\b/i,
   /\bbasis points\b/i,
 ];
+// Nothing on the site may take a payment in a digital asset or send a licence application.
+for (const f of htmlFiles) {
+  const m = /eth_sendTransaction|window\.ethereum|submitApplication\(\)"|>Buy License<|Acquire Node License/.exec(read(f));
+  if (m) fail(f, `the licence sale is closed, but the page still has: ${m[0]}`);
+  if (f !== "contact.html" && read(f).includes("formspree.io")) fail(f, "sends to the form service from a page other than the request page");
+}
 const PROTOCOL_WORDS = /\$BCCS|\bDePIN\b|\bstaking\b|\bslashing\b|\btokenomics\b/i;
 for (const f of fresh) {
   if (f === "404.html") continue;
@@ -149,6 +155,8 @@ for (const f of LEGACY) {
   const html = read(f);
   const n = (html.match(/<!-- status-note:start/g) ?? []).length;
   if (n !== 1) fail(f, `${n} status notes`);
+  if (!/The licence sale is closed/.test(html)) fail(f, "the status note does not say that the licence sale is closed");
+  if (/href="index\.html#/.test(html)) fail(f, "a link leads to a place on the home page that no longer exists");
   if (!/No verification network is operating/.test(html)) fail(f, "the status note does not say that no network operates");
 }
 

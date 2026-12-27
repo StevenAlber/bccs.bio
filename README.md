@@ -9,8 +9,9 @@ GitHub Pages from the root of the `main` branch.
 |---|---|
 | `index.html`, `observatory.html`, `services.html`, `method.html`, `use-cases.html`, `company.html`, `protocol.html`, `contact.html`, `privacy.html`, `evidence-readiness-checklist.html`, `insights/`, `404.html`, `sitemap.xml`, `robots.txt`, `assets/`, icons, `share-card.png` | Generated. Do not edit by hand: the next build overwrites them. |
 | `_src/` | The sources of the generated files. Not served (GitHub Pages skips names that start with an underscore). |
-| `activation-sequence.html`, `audit.html`, `bioclearing.html`, `data-sovereignty.html`, `implementation.html`, `mint.html`, `not-carbon.html`, `terms.html`, `risk.html`, the PDFs, `og-image.png`, `steven-alber.jpeg` | The documents of the protocol concept, April 2026, at their original addresses. The build writes one thing into each page: a status note, between two marker comments. |
-| `protocol-home-2026-04.html` | The home page as it was in April 2026, generated from `_src/legacy/index-2026-04-24.html` with the same status note. |
+| `activation-sequence.html`, `audit.html`, `bioclearing.html`, `data-sovereignty.html`, `implementation.html`, `not-carbon.html`, `terms.html`, `risk.html`, the PDFs, `og-image.png`, `steven-alber.jpeg` | The documents of the protocol concept, April 2026, at their original addresses. The build writes a status note into each page, between two marker comments; it also relabels the buttons that invited a purchase and points links to places on the old home page to where that page is kept. |
+| `mint.html` | Generated. Says that the node licence sale is closed (owner's decision, 27 December 2026). The purchase page of April 2026 is in `_src/legacy/mint-2026-04.html` and is not served. |
+| `protocol-home-2026-04.html` | The home page as it was in April 2026, generated from `_src/legacy/index-2026-04-24.html` with the same status note; its licence application form is closed. |
 | `_archive/` | Working notes of April 2026 that used to be served from the root. |
 
 ## Changing the site

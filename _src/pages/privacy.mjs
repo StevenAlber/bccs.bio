@@ -20,7 +20,7 @@ export default (ctx) => {
           ? `<p>This site sets no cookies. Visits are counted with Plausible Analytics, which loads a small script from plausible.io and records the page, the referring site, the browser type and the country, without a cookie and without a profile of the visitor. The hosting provider, GitHub, receives the technical data of every request, including the IP address, as any web host does.</p>`
           : `<p>This site sets no cookies. Visits are counted with GoatCounter on a server we run, which records the page, the referring site, the browser type and the country, without a cookie and without a profile of the visitor. The hosting provider, GitHub, receives the technical data of every request, including the IP address, as any web host does.</p>`;
   const form = site.form.endpoint
-    ? `<p>The request form sends what you enter to a form service operated for KRYONIS, which forwards it to ${e(site.contact.email)}. If that service does not confirm receipt, the page shows your request as text for you to send by email instead.</p>`
+    ? `<p>When you press send, the request form passes what you entered to Formspree, a form service in the United States, which stores it and forwards it to us by email. If Formspree does not confirm receipt, the page shows your request as text for you to send from your own mail instead.</p>`
     : `<p>The request form does not transmit anything. It turns your answers into the text of an email in your own mail program, addressed to ${e(site.contact.email)}. We receive what you choose to send, when you send it.</p>`;
   return {
     path: "privacy.html",
@@ -55,7 +55,7 @@ ${pageHead({
     <p>Data, maps and documents sent for a review or an evidence check are handled under the written scope of that engagement. They stay private unless you release them in writing.</p>
 
     <h2 id="b">B. Licence applications under the protocol concept (policy of April 2026)</h2>
-    <p class="muted small">This part applies only to the application form on <a href="/protocol-home-2026-04.html">the April 2026 home page</a> and to interactions with the contracts described on the <a href="/protocol.html">protocol research</a> page. Its text has not been changed.</p>
+    <p class="muted small">Licence applications have been closed since 27 December 2026. This part applies to applications made before that through the form on <a href="/protocol-home-2026-04.html">the April 2026 home page</a> and to interactions with the contracts described on the <a href="/protocol.html">protocol research</a> page. Its text has not been changed.</p>
     ${clauses.map(([h, p]) => `<h3>${h}</h3>\n    <p>${p}</p>`).join("\n    ")}
 
     <p class="small muted">Part A last updated ${e(site.updated)}.</p>

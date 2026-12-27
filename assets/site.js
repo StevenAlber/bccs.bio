@@ -157,7 +157,7 @@
     box.setAttribute("tabindex", "-1");
     box.innerHTML =
       "<h3>" + (why || "Your request is written. It has not been sent yet.") + "</h3>" +
-      "<p>Send it from your own mail to <strong>" + address + "</strong>. " + (fits ? "The button opens your mail program with the text filled in." : "The text is long: copy it, open your mail program with the button and paste it in.") + " Nothing leaves this page until you press send there.</p>" +
+      "<p>Send it from your own mail to <strong>" + address + "</strong>. " + (fits ? "The button opens your mail program with the text filled in." : "The text is long: copy it, open your mail program with the button and paste it in.") + (why ? "" : " Nothing leaves this page until you press send there.") + "</p>" +
       '<p class="actions" style="margin-top:0"><a class="btn" data-open href="' + href.replace(/"/g, "&quot;") + '">Open in your mail program</a><button type="button" class="btn btn--ghost" data-copy>Copy the text</button></p>' +
       "<pre></pre>";
     box.querySelector("pre").textContent = "To: " + address + "\nSubject: " + subject + "\n\n" + text;
@@ -186,6 +186,8 @@
       return;
     }
     delete data.website;
+    // The form service puts this into the subject line of the message it forwards.
+    data._subject = "BCCS request: " + (data.need_label || "enquiry") + " (" + data.institution + ")";
     if (!endpoint) {
       showDraft(data);
       return;
@@ -194,7 +196,7 @@
     submit.disabled = true;
     submit.textContent = "Sending…";
     status.innerHTML = "";
-    fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
+    fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) })
       .then(function (res) {
         return res.json().catch(function () { return {}; }).then(function (body) { return res.ok && body && body.ok === true; });
       })
@@ -203,7 +205,7 @@
         submit.disabled = false;
         submit.textContent = label;
         if (!ok) {
-          showDraft(data, "The form service did not confirm receipt, so nothing was sent.");
+          showDraft(data, "One more step: your request has not been confirmed as received.");
           return;
         }
         form.reset();

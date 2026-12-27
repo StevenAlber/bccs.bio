@@ -4,16 +4,19 @@ export default (ctx) => {
   const { site } = ctx;
   const p = site.prices;
   const amount = (x, fallback) => (x.amount ? `<span class="price__amount">${e(x.amount)}</span>` : `<span class="price__amount price__amount--words">${e(fallback)}</span>`);
+  const pilot = p.site_check.pilot_open;
+  const siteNow = pilot ? p.site_check.pilot_amount : p.site_check.amount;
   const offers = [
-    ["One question, answered in writing", p.question.amount, "A written answer to one question about a claim, a method or a dataset, with the reasoning shown. Delivered in five working days."],
-    ["Evidence readiness review", p.review.amount, "A written review of a project’s claims against the material behind them, before verification, rating or a funding decision. Delivered in 21 days."],
+    [p.question.name, p.question.amount, "A written answer to one question about a claim, a method or a dataset, with the reasoning shown. Delivered in five working days."],
+    [p.site_check.name, siteNow, "An independent, dated evidence record for one site, one period and one area question, from open satellite data. Fixed price per site and period."],
+    [p.review.name, p.review.amount, "A written review of a project’s claims against the material behind them, before verification, rating or a funding decision. Delivered in 21 days."],
   ].filter((o) => o[1]);
   return {
     path: "services.html",
     nav: "services",
     priority: "0.9",
     title: "Services and prices",
-    description: "Site evidence checks, evidence readiness reviews and evidence rooms for mangrove and coastal claims. Fixed scope, written deliverables, prices before work starts.",
+    description: "Written assessments from USD 850, site evidence checks, verification readiness reviews and evidence programmes for mangrove and coastal claims. Fixed prices.",
     ld: [
       {
         "@context": "https://schema.org",
@@ -33,18 +36,28 @@ ${pageHead({
   crumbs: [["BCCS", "/"], ["Services and prices"]],
   eyebrow: "Services and prices",
   title: "Fixed scope, a written deliverable, a price before work starts",
-  lead: "Three services and one small first step. You pay for the record and the work behind it. The fee does not depend on the answer, and a refusal costs the same as a figure.",
+  lead: "Four ways to engage, three of them at a published price. You pay for the record and the work behind it. The fee does not depend on the answer, and a refusal costs the same as a figure.",
 })}
 
 <section class="band" aria-label="The services">
   <div class="wrap">
+    <table class="table" style="margin-bottom:2.5rem">
+      <caption>Prices in US dollars, invoiced by ${e(site.company.legal_name)}. No wallet, token or licence is involved.</caption>
+      <thead><tr><th scope="col">Service</th><th scope="col">Price</th><th scope="col">What it is for</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="#question">${e(p.question.name)}</a></th><td data-label="Price"><strong>${e(p.question.amount)}</strong></td><td data-label="What it is for">One question about a claim, a method or a dataset, answered in writing in five working days</td></tr>
+        <tr><th scope="row"><a href="#site-check">${e(p.site_check.name)}</a></th><td data-label="Price">${pilot ? `<strong>${e(p.site_check.pilot_amount)}</strong> for each of the first three pilot engagements; ${e(p.site_check.amount)} after that` : `<strong>${e(p.site_check.amount)}</strong>`}</td><td data-label="What it is for">One area question about one site and one period, answered from open satellite data</td></tr>
+        <tr><th scope="row"><a href="#review">${e(p.review.name)}</a></th><td data-label="Price"><strong>${e(p.review.amount)}</strong></td><td data-label="What it is for">A project’s claims set against its evidence before a verifier, a rating agency or a funder does it</td></tr>
+        <tr><th scope="row"><a href="#programme">${e(p.programme.name)}</a></th><td data-label="Price">By written proposal</td><td data-label="What it is for">A programme, fund or agency that must keep its own evidence in a form others can inspect</td></tr>
+      </tbody>
+    </table>
 
     <article class="service" id="site-check">
       <div class="service__head">
         <p class="eyebrow">One site · one period · one question</p>
-        <h2>Site evidence check</h2>
+        <h2>${e(p.site_check.name)}</h2>
         <p class="service__for">For a project, an NGO or a programme facing a dated gate: a verification visit, a rating, a credit tender, a report to a funder. And for the funder on the other side of it.</p>
-        <p class="price">${amount(p.site_check, "Fixed price per site and period")}<span class="price__basis">${p.site_check.amount ? "Per site and period. Fixed, and stated in the written scope before any work starts." : "Stated in the written scope before any work starts. No hourly billing."} Run as a pilot.</span></p>
+        <p class="price"><span class="price__amount">${e(siteNow)}</span><span class="price__basis">${pilot ? `Per site and period, for each of the first three engagements. They are pilots. The standard price after that is ${e(p.site_check.amount)}.` : "Per site and period, fixed."}</span></p>
       </div>
       <dl class="spec">
         <dt>You send</dt>
@@ -63,7 +76,7 @@ ${pageHead({
         </ul>
         <p>The record is yours and stays private unless you release it.</p></dd>
         <dt>Takes</dt>
-        <dd>Typically four weeks from an agreed boundary and claim. The written scope gives the date.</dd>
+        <dd>The written scope gives a fixed date. Plan for four to six weeks in the pilot phase, because the first engagements include fitting the pipeline to your boundary and period. They are taken one at a time.</dd>
         <dt>Know this first</dt>
         <dd><p>The method that exists today answers one kind of question: mangrove canopy extent in one period, from Sentinel-1 and Sentinel-2, compared with Global Mangrove Watch. It has been run once in public, where it <a href="/observatory.html">refused to give a figure</a>. It has not been validated in the field. A run on your site is a pilot and is described as one.</p>
         <p>Satellites at this resolution see closed canopy. They do not see newly planted seedlings, species, biomass or carbon.</p></dd>
@@ -73,7 +86,7 @@ ${pageHead({
     <article class="service" id="review">
       <div class="service__head">
         <p class="eyebrow">Before verification, rating or a funding decision</p>
-        <h2>Evidence readiness review</h2>
+        <h2>${e(p.review.name)}</h2>
         <p class="service__for">For carbon, nature-asset and restoration projects whose claims will be examined by a verifier, a rating agency, a funder or the press.</p>
         <p class="price">${amount(p.review, "Fixed price")}<span class="price__basis">Fixed. 50 % on confirmation of scope, 50 % on delivery. The same instrument as ${out(site.company.commissions_page, "KRYONIS commission C-03")}.</span></p>
       </div>
@@ -96,20 +109,20 @@ ${pageHead({
         <dt>Takes</dt>
         <dd>21 days from receipt of the material.</dd>
         <dt>Know this first</dt>
-        <dd>This is a review by an independent specialist, not a verification statement and not an assurance engagement. BCCS is not an accredited validation and verification body and does not replace one.</dd>
+        <dd>This is a review of readiness by a party outside your project. It is not a verification statement and not an assurance engagement. BCCS is not an accredited validation and verification body and does not replace one.</dd>
       </dl>
     </article>
 
-    <article class="service" id="room">
+    <article class="service" id="programme">
       <div class="service__head">
         <p class="eyebrow">Your records, kept the way ours are</p>
-        <h2>Evidence room</h2>
-        <p class="service__for">For a programme, a fund or a research group that must keep its own evidence in a form others can inspect.</p>
-        <p class="price">${amount(p.room, "By written proposal")}<span class="price__basis">Set-up and a yearly fee, quoted for your programme after a written exchange about what it must hold.</span></p>
+        <h2>${e(p.programme.name)}</h2>
+        <p class="service__for">For a programme, a fund, an agency or a research group that must keep its own evidence in a form others can inspect.</p>
+        <p class="price">${amount(p.programme, "By written proposal")}<span class="price__basis">Set-up and a yearly fee, quoted for your programme after a written exchange about what it must hold.</span></p>
       </div>
       <dl class="spec">
         <dt>What it is</dt>
-        <dd>A dedicated installation of the software that runs the ${out(`${site.observatory}/`, "BCCS Evidence Observatory")}, on a server for your programme alone.</dd>
+        <dd>An evidence room and the work that fills it: a dedicated installation of the software that runs the ${out(`${site.observatory}/`, "BCCS Evidence Observatory")}, on a server for your programme alone, with site checks or reviews scheduled over an agreed period.</dd>
         <dt>It includes</dt>
         <dd><ul>
           <li>A registry of immutable records. A correction is a new record that names the one it replaces.</li>
@@ -127,8 +140,8 @@ ${pageHead({
     <article class="service" id="question">
       <div class="service__head">
         <p class="eyebrow">The small first step</p>
-        <h2>One question, answered in writing</h2>
-        <p class="service__for">For anyone who needs a second opinion on one point before deciding anything larger.</p>
+        <h2>${e(p.question.name)}</h2>
+        <p class="service__for">One question, answered in writing. For anyone who needs a second opinion on one point before deciding anything larger.</p>
         <p class="price">${amount(p.question, "Fixed price")}<span class="price__basis">Fixed. The same instrument as ${out(site.company.commissions_page, "KRYONIS commission C-00")}.</span></p>
       </div>
       <dl class="spec">

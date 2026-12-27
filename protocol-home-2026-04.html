@@ -222,11 +222,11 @@
 .bccs-status strong{font-weight:700}
 .bccs-status a{color:#3d2a00;text-decoration:underline;text-underline-offset:2px;font-weight:600;white-space:nowrap}
 body{padding-bottom:96px}
-@media (max-width:640px){.bccs-status{font-size:13px;padding:9px 12px}body{padding-bottom:150px}}
+@media (max-width:640px){.bccs-status{font-size:13px;padding:9px 12px}body{padding-bottom:168px}}
 @media print{.bccs-status{position:static}}
 </style>
 <aside class="bccs-status" role="note" aria-label="Status of this page">
-<p><strong>Protocol concept, April 2026.</strong> This page describes a design. No verification network is operating and no asset has been verified through it. A licence gives no income and no refund. <a href="/protocol.html">Status of every part</a> · <a href="/">What works today</a></p>
+<p><strong>Protocol concept, April 2026.</strong> This page describes a design. No verification network is operating and no asset has been verified through it. The licence sale is closed. <a href="/protocol.html">Status of every part</a> · <a href="/">What works today</a></p>
 </aside>
 <!-- status-note:end -->
 <div class="grid-bg"></div>
@@ -247,7 +247,7 @@ body{padding-bottom:96px}
     <a href="bioclearing.html">BioClearing</a>
   </div>
   <div class="nav-right">
-    <a href="mint.html" class="nav-mint">Buy License</a>
+    <a href="mint.html" class="nav-mint">Licence sale closed</a>
     <span class="nav-badge">BASE L2</span>
     <button class="nav-hamburger" onclick="document.getElementById('mob-menu').classList.add('open')" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg></button>
   </div>
@@ -266,7 +266,7 @@ body{padding-bottom:96px}
   <a href="#docs" onclick="this.parentElement.classList.remove('open')">Docs</a>
   <a href="bioclearing.html" onclick="this.parentElement.classList.remove('open')">BioClearing</a>
   <a href="#apply" onclick="this.parentElement.classList.remove('open')">Apply</a>
-  <a href="mint.html" class="mob-mint" onclick="this.parentElement.classList.remove('open')">Buy License</a>
+  <a href="mint.html" class="mob-mint" onclick="this.parentElement.classList.remove('open')">Licence sale closed</a>
 </div>
 
 
@@ -305,7 +305,7 @@ body{padding-bottom:96px}
   <div class="hero-tag"><span>DePIN</span> Biological Computing Control Standard</div>
   <h1>The <em>Verification Layer</em> for Biological Capital</h1>
   <p class="hero-sub">BCCS is a decentralized protocol that makes biological assets &mdash; forests, soil, organisms, aquatic ecosystems &mdash; computationally verifiable on-chain. Multi-source consensus. Machine-readable biological state. <strong style="color:var(--text)">Sovereign-compliant by design.</strong></p>
-  <div class="hero-actions"><a href="mint.html" class="btn-primary">Acquire Node License &rarr;</a><a href="#protocol" class="btn-secondary">Read the Protocol &darr;</a></div>
+  <div class="hero-actions"><a href="mint.html" class="btn-primary">Licence sale closed</a><a href="#protocol" class="btn-secondary">Read the Protocol &darr;</a></div>
 </section>
 
 <!-- POSITIONING SECTION — full-width balanced, Category clarity -->
@@ -376,7 +376,7 @@ body{padding-bottom:96px}
   <p class="section-desc fade-in">Each Infrastructure Access License is a soulbound ERC-721 credential on Base granting the right to operate a verification node. Acquired through application and whitelist approval. USDC payment only.</p>
   <div class="tier-stack fade-in">
     <div class="tier-row tier-header"><span>Tier</span><span>Price (USDC)</span><span>Description</span><span style="text-align:right">Licenses</span></div>
-    <div class="tier-row"><div class="tier-name">Alpha<small>Application open</small></div><div class="tier-price">$1,000</div><div class="tier-desc">Whitelisted infrastructure operators</div><div class="tier-cum">500</div></div>
+    <div class="tier-row"><div class="tier-name">Alpha<small>Closed</small></div><div class="tier-price">$1,000</div><div class="tier-desc">Whitelisted infrastructure operators</div><div class="tier-cum">500</div></div>
     <div class="tier-row"><div class="tier-name">Beta<small>Coming</small></div><div class="tier-price">$1,500</div><div class="tier-desc">Expanded operator cohort</div><div class="tier-cum">1,000</div></div>
     <div class="tier-row"><div class="tier-name">Gamma<small>Coming</small></div><div class="tier-price">$2,200</div><div class="tier-desc">DePIN infrastructure participants</div><div class="tier-cum">2,000</div></div>
     <div class="tier-row"><div class="tier-name">Delta<small>Coming</small></div><div class="tier-price">$3,000</div><div class="tier-desc">Global verification network expansion</div><div class="tier-cum">3,000</div></div>
@@ -424,7 +424,7 @@ body{padding-bottom:96px}
     <div class="form-group"><label for="email-input">Email</label><input type="email" placeholder="you@example.com" id="email-input"></div>
     <div class="form-group"><label for="qual-input">Qualification</label><textarea id="qual-input" placeholder="Describe your experience with DePIN infrastructure, biological systems, verification networks, or node operation."></textarea></div>
     <div class="form-disclaimer">A BCCS Infrastructure Access License is a software permit, not an investment product. It does not include any verification unit allocation. Validator emissions begin only when the mainnet verification network is operational and you are actively running a verification node. No representation is made regarding the future value of any digital asset associated with this protocol.</div>
-    <button class="form-submit" onclick="submitApplication()">Submit Application</button>
+    <button class="form-submit" type="button" disabled style="opacity:.55;cursor:not-allowed">Applications are closed</button>
     <div id="form-message"></div>
   </div>
 </section>
@@ -547,24 +547,7 @@ body{padding-bottom:96px}
   }, { threshold: 0.3 });
   const termEl = document.querySelector('.terminal-section');
   if (termEl) termObs.observe(termEl);
-  async function submitApplication() {
-    const wallet = document.getElementById('wallet-input').value.trim();
-    const email = document.getElementById('email-input').value.trim();
-    const qual = document.getElementById('qual-input').value.trim();
-    if (!wallet || !wallet.startsWith('0x') || wallet.length !== 42) { showMsg('Please enter a valid Base wallet address (0x..., 42 characters).', false); return; }
-    if (!email || !email.includes('@') || !email.includes('.')) { showMsg('Please enter a valid email address.', false); return; }
-    if (!qual || qual.length < 20) { showMsg('Please describe your qualification (minimum 20 characters).', false); return; }
-    const btn = document.querySelector('.form-submit'); btn.textContent = 'Submitting...'; btn.style.opacity = '0.7'; btn.style.pointerEvents = 'none';
-    try {
-      const FORMSPREE_ID = 'xojkwqbg';
-      const res = await fetch('https://formspree.io/f/' + FORMSPREE_ID, {
-        method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ wallet, email, qualification: qual, _subject: 'BCCS Infrastructure Access Application', source: 'bccs.bio' })
-      });
-      if (res.ok) { showMsg('Application received. You will be notified if approved for whitelist inclusion.', true); document.getElementById('wallet-input').value = ''; document.getElementById('email-input').value = ''; document.getElementById('qual-input').value = ''; btn.textContent = 'Submitted'; }
-      else { throw new Error('Failed'); }
-    } catch (err) { showMsg('Submission failed. Please try again or contact us directly.', false); btn.textContent = 'Submit Application'; btn.style.opacity = '1'; btn.style.pointerEvents = 'auto'; }
-  }
+  // submitApplication() was removed on 27 December 2026: applications are closed.
   function showMsg(text, success) { const msg = document.getElementById('form-message'); msg.style.display = 'block'; msg.style.color = success ? '#3ECF8E' : '#EF4444'; msg.textContent = text; }
 </script>
 </body>

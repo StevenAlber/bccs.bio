@@ -19,7 +19,7 @@ export default (ctx) => {
     ["not-carbon.html", "Category and positioning: not a carbon project", "page"],
     ["bioclearing.html", "BioClearing: the clearing layer", "page"],
     ["audit.html", "Internal security review of the contracts", "page"],
-    ["mint.html", "Node licence page", "page"],
+    ["mint.html", "Node licence sale: closed", "page"],
     ["terms.html", "Protocol terms of service", "page"],
     ["risk.html", "Protocol risk disclosure", "page"],
     ["protocol-home-2026-04.html", "The home page of this site as it was in April 2026", "page"],
@@ -49,7 +49,7 @@ ${pageHead({
       <tbody>
         <tr><th scope="row">Protocol documents: whitepaper, BAIN ID, PoPS, governance, economic model</th><td data-label="State">${badge("NOT_RUN", "DOCUMENTED")}</td><td data-label="What that means">They describe an architecture and an intent. They are not an account of a running system.</td></tr>
         <tr><th scope="row">$BCCS contract (ERC-20, Base)</th><td data-label="State">${badge("NOT_RUN", "DEPLOYED · NOT OPERATING")}</td><td data-label="What that means">A contract on a public chain. It is not offered as an investment and no public sale is active. ${out("https://basescan.org/address/0xb86174c4c1ca01f0639ce3067306bdf6eeba17a7", "Contract on BaseScan")}</td></tr>
-        <tr><th scope="row">Node licence contract (ERC-721, Base)</th><td data-label="State">${badge("NOT_RUN", "DEPLOYED · NOT OPERATING")}</td><td data-label="What that means">A non-transferable credential for a network that does not yet exist. It gives no income and no allocation of any unit, and payments are not refunded. Acquired only by application and approval. ${out("https://basescan.org/address/0x44B46f9D170ae8122cce71332884252934b66FBd", "Contract on BaseScan")}</td></tr>
+        <tr><th scope="row">Node licence contract (ERC-721, Base)</th><td data-label="State">${badge("NOT_RUN", "SALE CLOSED")}</td><td data-label="What that means">A non-transferable credential for a network that does not yet exist. It gives no income and no allocation of any unit, and payments are not refunded. The contract is deployed; the sale and the applications were closed on 27 December 2026 until the network operates. ${out("https://basescan.org/address/0x44B46f9D170ae8122cce71332884252934b66FBd", "Contract on BaseScan")}</td></tr>
         <tr><th scope="row">Verification network: nodes, three-tier consensus, slashing</th><td data-label="State">${badge("NOT_RUN", "NOT BUILT")}</td><td data-label="What that means">Planned in the documents. Nothing of it runs.</td></tr>
         <tr><th scope="row">Verification API and BAIN ID registry</th><td data-label="State">${badge("NOT_RUN", "NOT BUILT")}</td><td data-label="What that means">The query and answer shown on the April home page are an illustration of the design. No such service or asset record exists.</td></tr>
         <tr><th scope="row">BioClearing registry</th><td data-label="State">${badge("NOT_RUN", "CONCEPT")}</td><td data-label="What that means">Registry and clearing logic are described. Operation is not claimed.</td></tr>
@@ -70,7 +70,7 @@ ${pageHead({
         <p>The answer so far is sobering and useful. In the protocol’s own lifecycle the demonstrator site stands at state 01, Unverified: the public record claims no “lifecycle state other than 01 Unverified”, no “completed production PoPS verification” and no “lifecycle transition or a Base attestation”.</p>
         <p>A verification layer is only as good as the evidence underneath it. That is why the evidence work comes first, and why it is offered on its own.</p>
       </div>
-      <aside class="card">
+      <div class="card">
         <h3>What an evidence engagement does not involve</h3>
         <ul class="list-no">
           <li>No token and no licence</li>
@@ -79,7 +79,7 @@ ${pageHead({
           <li>No reliance on any part of the table above</li>
         </ul>
         <p class="card__more"><a href="/services.html">Services and prices</a></p>
-      </aside>
+      </div>
     </div>
   </div>
 </section>

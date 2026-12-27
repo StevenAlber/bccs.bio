@@ -31,13 +31,13 @@ ${pageHead({
         </ul>
         <h3>Where it stops</h3>
         <p>BCCS is not an accredited validation and verification body. A review prepares for verification and cannot stand in for it. It does not apply a registry’s methodology on the registry’s behalf, and it does not involve a field visit.</p>
-        <p>${more("/services.html#review", "Evidence readiness review")} · ${more("/evidence-readiness-checklist.html", "Try the checklist first")}</p>
+        <p>${more("/services.html#review", "Verification readiness review")} · ${more("/evidence-readiness-checklist.html", "Try the checklist first")}</p>
       </div>
-      <aside class="card">
+      <div class="card">
         <h3>For those who examine</h3>
         <p>If you verify, rate or insure projects, a re-runnable area record is a second line of evidence that did not originate with the project. It costs you nothing to read, and you can repeat it.</p>
         <p class="small muted">A record states who commissioned it and who paid.</p>
-      </aside>
+      </div>
     </div>
   </div>
 </section>
@@ -59,11 +59,11 @@ ${pageHead({
         <p>A planting that is one or two years old does not show as canopy from orbit. For early survival you need field counts. A record becomes informative for established stands, for baselines before a project starts, and for loss.</p>
         <p>${more("/services.html#site-check", "Site evidence check")} · ${more("/contact.html?need=site-check", "Ask about a site")}</p>
       </div>
-      <aside class="card">
+      <div class="card">
         <h3>A question worth asking your implementer</h3>
         <p>“If we handed your area figure, your boundary file and your data to a stranger, could they arrive at the same number without calling you?”</p>
         <p class="small muted">If the answer is no, the figure rests on trust. That may be acceptable. It should be a decision and not an accident.</p>
-      </aside>
+      </div>
     </div>
   </div>
 </section>
@@ -83,13 +83,13 @@ ${pageHead({
         </ul>
         <h3>Where it stops</h3>
         <p>A record is not peer review and does not make a method valid. It makes the work inspectable, which is what a reviewer needs in order to start.</p>
-        <p>${out(`${site.observatory}/evidence`, "See the evidence explorer")} · ${more("/services.html#room", "Evidence room for a programme")}</p>
+        <p>${out(`${site.observatory}/evidence`, "See the evidence explorer")} · ${more("/services.html#programme", "Institutional evidence programme")}</p>
       </div>
-      <aside class="card">
+      <div class="card">
         <h3>Looking into someone else’s figure?</h3>
         <p>Start with <a href="/services.html#question">one question in writing</a>: can this figure be re-run from what was published, and if not, what is missing?</p>
         <p class="small muted">An answer of “it cannot be checked” is a finding, and often the important one.</p>
-      </aside>
+      </div>
     </div>
   </div>
 </section>

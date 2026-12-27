@@ -11,15 +11,15 @@
     "status_page": "https://kryonis.global/status.html",
     "commissions_page": "https://kryonis.global/commissions.html",
     "founder": "Steven Alber",
-    "founder_role": "Founder; strategy and programme direction"
+    "founder_role": "Founder & Chief Research Architect"
   },
   "contact": {
     "email": "hq@kryonis.global",
     "reply_within": "two working days"
   },
   "form": {
-    "endpoint": "",
-    "note": "Empty: the request page writes the request as an email in the visitor's own mail program. Set it to the address of a form service that accepts a JSON POST from https://bccs.bio and answers {\"ok\":true}; the page then sends directly and keeps the email route as the fallback."
+    "endpoint": "https://formspree.io/f/xojkwqbg",
+    "note": "The Formspree form this site has used since April 2026. A labelled test on 27 December 2026 was accepted ({\"ok\":true}); Formspree forwards to the address registered with the form. If it does not confirm, the page writes the request as an email for the visitor to send. Empty: email only. The service of kryonis.global (kryonis-forms, a Cloudflare Worker) answered \"Delivery failed\" on the same day and is not used."
   },
   "analytics": {
     "provider": "none",
@@ -32,10 +32,29 @@
     "note": "The content of the verification meta tags that Google Search Console and Bing Webmaster Tools give out. Empty: no tag is written."
   },
   "prices": {
-    "question": { "amount": "USD 850", "basis": "fixed", "source": "Published by KRYONIS as commission C-00 (Diagnostic Memo)." },
-    "review": { "amount": "USD 9,500", "basis": "fixed", "source": "Published by KRYONIS as commission C-03 (Verification Readiness Audit)." },
-    "site_check": { "amount": "", "basis": "Fixed price per site and period, stated in the written scope before any work starts" },
-    "room": { "amount": "", "basis": "By written proposal" }
+    "question": {
+      "name": "Written evidence assessment",
+      "amount": "USD 850",
+      "source": "Owner, 27 December 2026. Also published by KRYONIS as commission C-00."
+    },
+    "site_check": {
+      "name": "Site evidence check",
+      "amount": "USD 5,000",
+      "pilot_amount": "USD 3,500",
+      "pilot_places": 3,
+      "pilot_open": true,
+      "source": "Owner, 27 December 2026: USD 3,500 for each of the first three engagements, USD 5,000 after that. Set pilot_open to false when the third is confirmed."
+    },
+    "review": {
+      "name": "Verification readiness review",
+      "amount": "USD 9,500",
+      "source": "Owner, 27 December 2026. Also published by KRYONIS as commission C-03."
+    },
+    "programme": {
+      "name": "Institutional evidence programme",
+      "amount": "",
+      "source": "Owner, 27 December 2026: custom proposal."
+    }
   },
-  "updated": "2026-11-20"
+  "updated": "2026-12-27"
 }
