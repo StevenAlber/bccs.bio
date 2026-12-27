@@ -158,6 +158,7 @@ for (const f of LEGACY) {
   if (!/The licence sale is closed/.test(html)) fail(f, "the status note does not say that the licence sale is closed");
   if (/href="index\.html#/.test(html)) fail(f, "a link leads to a place on the home page that no longer exists");
   if (!/No verification network is operating/.test(html)) fail(f, "the status note does not say that no network operates");
+  if (!/<a href="\/contact\.html">Write to us<\/a>/.test(html)) fail(f, "the status note gives no way to write");
 }
 
 // 7 --------------------------------------------------------------------------------------------------------
